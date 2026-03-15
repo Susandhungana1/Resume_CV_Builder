@@ -1,0 +1,33 @@
+% Pandoc LaTeX template for Professional-style resume
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.5in]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+% Prefer Calibri if available (Windows), otherwise fall back to TeX Gyre Heros
+\IfFontExistsTF{Calibri}{\setmainfont{Calibri}[Scale=MatchLowercase]}{\setmainfont{TeX Gyre Heros}[Scale=MatchLowercase]}
+% Set sans/mono fallbacks to avoid missing font errors
+\IfFontExistsTF{Segoe UI}{\setsansfont{Segoe UI}[Scale=MatchLowercase]}{\setsansfont{TeX Gyre Heros}[Scale=MatchLowercase]}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}}{\setmonofont{Inconsolata}}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=black}
+\usepackage{titlesec}
+% Heading styles similar to professional.html
+\titleformat{\section}{\bfseries\scshape\large}{}{0pt}{}
+\titleformat{\subsection}{\bfseries\normalsize}{}{0pt}{}
+\titleformat{\subsubsection}{\bfseries\normalsize}{}{0pt}{}
+\usepackage{enumitem}
+\setlist[itemize]{left=*,itemsep=3pt}
+\setlist[enumerate]{itemsep=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+% Optional: tighten list spacing inside sections
+\let\oldsection\section
+\renewcommand{\section}[1]{\vspace{6pt}\oldsection{#1}\vspace{2pt}\hrule height 0.6pt}\vspace{4pt}
+
+\begin{document}
+Email: test
+\end{document}

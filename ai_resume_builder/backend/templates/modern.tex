@@ -1,0 +1,49 @@
+% Pandoc LaTeX template for Modern-style resume
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=0.5in]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+
+% Prefer Calibri if available (Windows), otherwise fall back to TeX Gyre Heros
+\IfFontExistsTF{Calibri}{\setmainfont{Calibri}[Scale=MatchLowercase]}{\setmainfont{TeX Gyre Heros}[Scale=MatchLowercase]}
+\IfFontExistsTF{Segoe UI}{\setsansfont{Segoe UI}[Scale=MatchLowercase]}{\setsansfont{TeX Gyre Heros}[Scale=MatchLowercase]}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}}{\setmonofont{Inconsolata}}
+
+\usepackage{setspace}
+\setstretch{1.0}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% Define colors - Modern blue accent
+\definecolor{accentcolor}{RGB}{41,128,185}
+\definecolor{headercolor}{RGB}{50,50,50}
+
+\hypersetup{colorlinks=true,linkcolor=accentcolor,urlcolor=accentcolor}
+
+\usepackage{titlesec}
+% Section formatting with blue accent and underline
+\titleformat{\section}{\bfseries\large\color{accentcolor}}{}{0pt}{}[\vspace{-8pt}{\color{accentcolor}\rule{\textwidth}{0.8pt}}\vspace{-2pt}]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titleformat{\subsection}{\bfseries\normalsize\color{headercolor}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\titleformat{\subsubsection}{\bfseries\normalsize\color{headercolor}}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{4pt}{1pt}
+
+\usepackage{enumitem}
+\setlist[itemize]{nosep,leftmargin=*,itemsep=1pt,parsep=0pt,topsep=2pt}
+\setlist[enumerate]{nosep,leftmargin=*,itemsep=1pt,parsep=0pt,topsep=2pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+% Define tightlist for Pandoc compatibility
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+% Remove page numbers
+\pagestyle{empty}
+
+\begin{document}
+$body$
+\end{document}

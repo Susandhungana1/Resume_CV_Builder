@@ -1,0 +1,10 @@
+flask
+langgraph
+langchain
+langchain_openai
+pdfplumber
+python-docx
+pdfkit
+markdown
+jinja2
+python-dotenv

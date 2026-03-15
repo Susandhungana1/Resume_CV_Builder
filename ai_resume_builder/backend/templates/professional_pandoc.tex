@@ -1,0 +1,36 @@
+% Pandoc LaTeX template for Professional-style resume
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.5in]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+% Prefer Calibri if available (Windows), otherwise fall back to TeX Gyre Heros
+\IfFontExistsTF{Calibri}{\setmainfont{Calibri}[Scale=MatchLowercase]}{\setmainfont{TeX Gyre Heros}[Scale=MatchLowercase]}
+% Set sans/mono fallbacks to avoid missing font errors
+\IfFontExistsTF{Segoe UI}{\setsansfont{Segoe UI}[Scale=MatchLowercase]}{\setsansfont{TeX Gyre Heros}[Scale=MatchLowercase]}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}}{\setmonofont{Inconsolata}}
+\usepackage{setspace}
+\setstretch{1.0}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=black}
+\usepackage{titlesec}
+% Compact heading styles
+\titleformat{\section}{\bfseries\scshape\large}{}{0pt}{}[\vspace{-8pt}\rule{\textwidth}{0.6pt}\vspace{-2pt}]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titleformat{\subsection}{\bfseries\normalsize}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\titleformat{\subsubsection}{\bfseries\normalsize}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{4pt}{1pt}
+\usepackage{enumitem}
+\setlist[itemize]{nosep,leftmargin=*,itemsep=1pt,parsep=0pt,topsep=2pt}
+\setlist[enumerate]{nosep,leftmargin=*,itemsep=1pt,parsep=0pt,topsep=2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+% Define tightlist for Pandoc compatibility
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\begin{document}
+$body$
+\end{document}
